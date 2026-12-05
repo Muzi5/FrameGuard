@@ -1,0 +1,19 @@
+# Build outputs & packaged releases (distributed via GitHub Releases)
+dist/
+release/
+*.exe
+*.zip
+*.pdb
+*.log
+*.old_*
+
+# Local IDE / OS noise
+.vs/
+.vscode/
+bin/
+obj/
+Thumbs.db
+Desktop.ini
+
+# Personal memory / scratch files
+PROJECT_MEMORY.md
