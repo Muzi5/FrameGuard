@@ -1,6 +1,6 @@
 <div align="center">
 
-# FrameGuard 稳帧卫士 `v4.1 STABLE`
+# FrameGuard 稳帧卫士 `v4.1.1 STABLE`
 
 **Windows x64 原生单文件 PC 游戏 `1% Low / 0.1% Low` 稳帧与低延迟工具**
 
@@ -54,10 +54,14 @@
 
 前往本仓库右侧 **[Releases 页面](https://github.com/Muzi5/FrameGuard/releases/latest)** 下载最新版（仅 ~2 MB，纯原生单文件，无捆绑无广告）：
 
-1. **推荐：`FrameGuard_Setup_v4.1.exe`** — 图形化一键安装向导（支持自选根目录、创建桌面/开始菜单快捷方式，并带干净卸载脚本）。
-2. **绿色便携：`FrameGuard_v4.1_Portable.zip`** — 解压后直接双击 `FrameGuard.exe` 即可运行（图标与贴纸全内置）。
+1. **推荐：`FrameGuard_Setup_v4.1.1.exe`** — 图形化一键安装向导（支持自选根目录、创建桌面/开始菜单快捷方式，并带干净卸载脚本）。
+2. **绿色便携：`FrameGuard_v4.1.1_Portable.zip`** — 解压后直接双击 `FrameGuard.exe` 即可运行（图标与贴纸全内置）。
 
-### 🔥 v4.1 STABLE 稳定性与低延迟深度修缮
+### 🔥 v4.1.1 STABLE 零跳动 0.5ms 独立时钟守护
+- **根治 `15.625 ms ↔ 1.000 ms` 来回跳动**：首创单文件零 WPF 无窗口守护进程（`--timer-keeper`），彻底隔离 WPF 界面刷新触发 `timeBeginPeriod(1)/timeEndPeriod(1)` 冲掉 `NtSetTimerResolution(5000)` 的 Windows 内核冲突；实测 **0% 空闲 CPU、0 WPF/winmm 加载、父进程关闭或崩溃 15ms 自动释放零残留**，时钟稳稳钉死 **`0.500 ms`**。
+- 修复首页关闭 NVML 轮询时误提示“需 NVIDIA 驱动”的文案，并在调度实测仪补充 Win11 全局时钟广播需重启生效的直白提示。
+
+### 🔧 v4.1 STABLE 稳定性与低延迟深度修缮
 - 修复 Win11 缩托盘后系统忽略 0.5ms 时钟锁定的坑（防休眠时钟常驻守护）。
 - 彻底重构三大预设：保留 Win11 原生硬件直通（MPO）与平滑帧步调，去除易导致“画面发涩像电影”的激进项与跨模式残留脏状态。
 - 备用内存自动清理升级为安全 90 秒冷却（仅纯空闲 ≤1.5GB 且备用 ≥3GB 时触发），杜绝洗掉游戏热贴图缓存。
